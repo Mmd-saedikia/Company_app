@@ -48,8 +48,8 @@ require_once "../../layouts/navbar.php";
                     type="text"
                     class="form-control"
                     id="defaultFormControlInput"
-                    value="<?= $user['name'] ?>"
-                    name="name"
+                    value="<?= $user['categoty_name'] ?>"
+                    name="categoty_name"
                     aria-describedby="defaultFormControlHelp" />
                 </div>
                 <br>

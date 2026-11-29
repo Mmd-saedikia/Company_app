@@ -3,7 +3,7 @@ require_once "../layouts/header.php";
 require_once "../../../functions/helpers.php";
 require_once "../../../functions/pdo.php";
 $id = $_GET['id'];
-$user = $conn->query("SELECT * FROM `product` WHERE id=$id")->fetch();
+$user = $conn->query("SELECT * FROM `products` WHERE id=$id")->fetch();
 ?>
       <!-- Navbar -->
 
@@ -22,14 +22,14 @@ $user = $conn->query("SELECT * FROM `product` WHERE id=$id")->fetch();
           <!-- Content -->
 
           <div class="container-xxl flex-grow-1 container-p-y">
-            <?php if (isset($_SESSION['success'])) { ?>
+            <?php if (isset($_SESSION['success']) != "") { ?>
               <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="ti ti-check me-1"></i>
                 <?= $_SESSION['success'] ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
               </div>
             <?php } ?>
-            <?php if (isset($_SESSION['error'])) { ?>
+            <?php if (isset($_SESSION['error']) != "") { ?>
               <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 <i class="ti ti-alert-circle me-1"></i>
                 <?= $_SESSION['error'] ?>

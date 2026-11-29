@@ -5,8 +5,8 @@ require_once "../../../functions/pdo.php";
 
 if (isset($_GET["id"]) && $_GET["id"] > 0) {
     $id = (int) $_GET["id"];
-    $product = $conn->query("SELECT * FROM `product` WHERE id = '$id'")->fetch();
-    if (!$product) {
+    $products = $conn->query("SELECT * FROM `products` WHERE id = '$id'")->fetch();
+    if (!$products) {
         page404();
     }
 } else {
@@ -20,7 +20,7 @@ if (checkMethod("POST")) {
     $count = $_POST["count"];
     if ($name && $price && $category_id) {
         if (strlen($name) > 2) {
-            $query = "UPDATE `product` SET `name`= ? ,`price`=? ,`category_id`= ? , `count`= ? ,`updated_at`=now() WHERE id='$id'";
+            $query = "UPDATE `products` SET `name`= ? ,`price`=? ,`category_id`= ? , `count`= ? ,`updated_at`=now() WHERE id='$id'";
             $stm = $conn->prepare($query);
             $stm->execute([$name, $price, $category_id]);
             $_SESSION['success'] = "اطلاعات محصول با موفقیت به‌روزرسانی شد.";

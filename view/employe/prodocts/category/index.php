@@ -54,7 +54,7 @@ $category = $conn->query("SELECT * FROM `category`")->fetchAll();
               <?php foreach ($category as $product) { ?>
                 <tbody class="table-border-bottom-0">
                   <tr>
-                    <td><?= $product['name'] ?></td>
+                    <td><?= $product['categoty_name'] ?></td>
                     <?php if ($product['status'] == 1) { ?>
                       <td><span class="badge bg-label-primary me-1">فعال</span></td>
                     <?php

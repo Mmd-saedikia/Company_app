@@ -4,7 +4,7 @@ require_once "../../../functions/helpers.php";
 require_once "../../../functions/pdo.php";
 if (isset($_GET["id"])) {
     $id = (int)$_GET["id"];
-    $stm = $conn->prepare("DELETE FROM `product` WHERE id ='$id'");
+    $stm = $conn->prepare("DELETE FROM `products` WHERE id ='$id'");
     $stm->execute();
     $_SESSION['success'] = "محصول با موفقیت حذف شد.";
     Redirct("view/employe/prodoct/");

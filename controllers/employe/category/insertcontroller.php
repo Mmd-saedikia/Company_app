@@ -4,12 +4,12 @@ require_once "../../../functions/helpers.php";
 require_once "../../../functions/pdo.php";
 // unlink();
 if (checkMethod("POST")) {
-    $name = $_POST["name"];
-    if ($name) {
-        if (strlen($name) > 2) {
-            $query = "INSERT INTO `category`(`name`) VALUES (?)";
+    $categoty_name = $_POST["categoty_name"];
+    if ($categoty_name) {
+        if (strlen($categoty_name) > 2) {
+            $query = "INSERT INTO `category`(`categoty_name`) VALUES (?)";
             $stm = $conn->prepare($query);
-            $stm->execute([$name]);
+            $stm->execute([$categoty_name]);
             $_SESSION['success'] = "دسته‌بندی با موفقیت ثبت شد.";
             header("Location: http://localhost/company_app/view/employe/prodoct/category/");
         } else {

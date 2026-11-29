@@ -2,7 +2,7 @@
 require_once "../../../functions/pdo.php";
 require_once "../../../functions/helpers.php";
 require_once "../layouts/header.php";
-$products = $conn->query("SELECT * FROM products INNER JOIN category")->fetchAll();
+$products = $conn->query("SELECT * FROM category INNER JOIN products")->fetchAll();
 //  ON products.categary_id = category.id;
 ?>
 <!-- Layout wrapper -->
@@ -26,20 +26,20 @@ $products = $conn->query("SELECT * FROM products INNER JOIN category")->fetchAll
       <!-- Content -->
 
       <div class="container-xxl flex-grow-1 container-p-y">
-        <?php if (isset($_SESSION['success'])) { ?>
-          <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="ti ti-check me-1"></i>
-            <?= $_SESSION['success'] ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        <?php } ?>
-        <?php if (isset($_SESSION['error'])) { ?>
-          <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="ti ti-alert-circle me-1"></i>
-            <?= $_SESSION['error'] ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        <?php } ?>
+            <?php if (isset($_SESSION['success']) != "") { ?>
+              <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="ti ti-check me-1"></i>
+                <?= $_SESSION['success'] ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            <?php } ?>
+            <?php if (isset($_SESSION['error']) != "") { ?>
+              <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="ti ti-alert-circle me-1"></i>
+                <?= $_SESSION['error'] ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            <?php } ?>
         <!-- Bootstrap Table with Header - Dark -->
         <div class="card">
           <h5 class="card-header">لیست کحصولات</h5>
@@ -60,7 +60,7 @@ $products = $conn->query("SELECT * FROM products INNER JOIN category")->fetchAll
                   <tr>
                     <td><?= $product['name'] ?></td>
                     <td><?= $product['price'] ?></td>
-                    <td><?= $product['category_id'] ?></td>
+                    <td><?= $product['categoty_name'] ?></td>
                     <td><?= $product['count'] ?></td>
                     <?php if ($product['status'] == 1) { ?>
                       <td><span class="badge bg-label-primary me-1">فعال</span></td>

@@ -53,15 +53,18 @@ include_once "../layouts/navbar.php";
                   name="price"
                   aria-describedby="defaultFormControlHelp" />
                 <label for="defaultFormControlInput" class="form-label">دسته بندی</label>
-                <?php foreach ($categoryies as $category) { ?>
-                  <option value="<?= $category['id'] ?>"><?= $category['name'] ?></option>
-                  <!-- <input
+                <select name="category_id">
+                  <?php foreach ($categoryies as $category) { ?>
+                    <option value="">انتخاب کنید ... </option>
+                    <option value="<?= $category['id'] ?>"><?= $category['categoty_name'] ?></option>
+                    <!-- <input
                           type="text"
                           class="form-control"
                           id="defaultFormControlInput"
                           name="category_id"
                           aria-describedby="defaultFormControlHelp" /> -->
-                <?php } ?>
+                  <?php } ?>
+                </select>
                 <label for="defaultFormControlInput" class="form-label">موجودی</label>
                 <input
                   type="text"

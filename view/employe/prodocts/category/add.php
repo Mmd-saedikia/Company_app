@@ -42,7 +42,7 @@ require_once "../../layouts/navbar.php";
                 type="text"
                 class="form-control"
                 id="defaultFormControlInput"
-                name="name"
+                name="categoty_name"
                 aria-describedby="defaultFormControlHelp" />
             </div>
             <br>

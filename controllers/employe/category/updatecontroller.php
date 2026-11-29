@@ -14,12 +14,12 @@ if (isset($_GET["id"]) && $_GET["id"] > 0) {
     exit;
 }
 if (checkMethod("POST")) {
-    $name = $_POST["name"];
-    if ($name) {
-        if (strlen($name)) {
-            $query = "UPDATE `category` SET `name`= ?,`updated_at`=now() WHERE id='$id'";
+    $categoty_name = $_POST["categoty_name"];
+    if ($categoty_name) {
+        if (strlen($categoty_name)) {
+            $query = "UPDATE `category` SET `categoty_name`= ?,`updated_at`=now() WHERE id='$id'";
             $stm = $conn->prepare($query);
-            $stm->execute([$name]);
+            $stm->execute([$categoty_name]);
             $_SESSION['success'] = "نام دسته‌بندی با موفقیت به‌روزرسانی شد.";
             Redirct("view/employe/prodoct/category");
         } else {
