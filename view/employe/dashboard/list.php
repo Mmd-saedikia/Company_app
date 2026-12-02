@@ -24,14 +24,14 @@ include_once "../layouts/navbar.php";
         <?= $_SESSION['success'] ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
-    <?php } ?>
+    <?php }unset($_SESSION['success']) ?>
     <?php if (isset($_SESSION['error'])) { ?>
       <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <i class="ti ti-alert-circle me-1"></i>
         <?= $_SESSION['error'] ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
-    <?php } ?>
+    <?php }unset($_SESSION['error']) ?>
     <!-- Bootstrap Table with Header - Dark -->
     <div class="card">
       <h5 class="card-header">لیست مشتری ها</h5>

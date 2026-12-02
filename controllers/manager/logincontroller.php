@@ -16,7 +16,7 @@ if (checkMethod("POST")) {
 
             if ($admin && password_verify($password, $admin["password"])) {
                 $_SESSION["admin"] = $username;
-                header("Location: http://localhost/company_app/view/admin/dashboard/");
+                header("Location: http://localhost/company_app/view/manager/dashboard/");
                 exit;
             } else {
                 echo "نام کاربری یا رمز عبور اشتباه است.";

@@ -27,20 +27,20 @@ $time_is = $conn->query("SELECT * FROM employees INNER JOIN check_times ON emplo
       <!-- Content -->
 
       <div class="container-xxl flex-grow-1 container-p-y">
-        <?php if (isset($_SESSION['success'])) { ?>
-          <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="ti ti-check me-1"></i>
-            <?= $_SESSION['success'] ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        <?php } ?>
-        <?php if (isset($_SESSION['error'])) { ?>
-          <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="ti ti-alert-circle me-1"></i>
-            <?= $_SESSION['error'] ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        <?php } ?>
+    <?php if (isset($_SESSION['success'])) { ?>
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="ti ti-check me-1"></i>
+        <?= $_SESSION['success'] ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php }unset($_SESSION['success']) ?>
+    <?php if (isset($_SESSION['error'])) { ?>
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="ti ti-alert-circle me-1"></i>
+        <?= $_SESSION['error'] ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php }unset($_SESSION['error']) ?>
         <!-- Bootstrap Table with Header - Dark -->
         <div class="card">
           <h5 class="card-header">لیست ورود و خروج کامند</h5>

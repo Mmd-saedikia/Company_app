@@ -13,7 +13,7 @@ if (checkMethod("POST")) {
                         $query = "INSERT INTO `admins`(`username`, `password`) VALUES (? , ?)";
                         $stm = $conn->prepare($query);
                         $stm->execute([$username , $newpassword]);
-                        header("Location: http://localhost/company_app/view/admin/auth/register.php");
+                        header("Location: http://localhost/company_app/view/manager/auth/register.php");
             } else {
                 echo "error1";
             }

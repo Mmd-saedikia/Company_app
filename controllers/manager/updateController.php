@@ -22,14 +22,14 @@ if (checkMethod("POST")) {
             $stm = $conn->prepare($query);
             $stm->execute([$username]);
             $_SESSION['success'] = "اطلاعات کارمند با موفقیت به‌روزرسانی شد.";
-            Redirct("view/admin/dashboard/list.php");
+            Redirct("view/manager/dashboard/list.php");
         } else {
             $_SESSION['error'] = "کاراکتر ها باید بیشتر از 4 حرف باشد";
-            Redirct("view/admin/dashboard/list.php");
+            Redirct("view/manager/dashboard/list.php");
         }
     } else {
         $_SESSION['error'] = "لطفاً همه فیلدها را پر کنید.";
-        Redirct("view/admin/dashboard/list.php");
+        Redirct("view/manager/dashboard/list.php");
     }
 } else {
     echo "error5";

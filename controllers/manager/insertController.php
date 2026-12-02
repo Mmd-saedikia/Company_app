@@ -16,18 +16,18 @@ if (checkMethod("POST")) {
                 $stm = $conn->prepare($query);
                 $stm->execute([$username , $newpassword]);
                 $_SESSION['success'] = "کارمند جدید با موفقیت ثبت شد.";
-                header("Location: http://localhost/company_app/view/admin/dashboard/add-user.php");
+                header("Location: http://localhost/company_app/view/manager/dashboard/add-user.php");
             } else {
                 $_SESSION['error'] = "این نام کاربری قبلاً ثبت شده است.";
-                header("Location: http://localhost/company_app/view/admin/dashboard/add-user.php");
+                header("Location: http://localhost/company_app/view/manager/dashboard/add-user.php");
             }
         } else {
             $_SESSION['error'] = "نام کاربری باید بیشتر از ۲ کاراکتر و رمز عبور بیشتر از ۴ کاراکتر باشد.";
-            header("Location: http://localhost/company_app/view/admin/dashboard/add-user.php");
+            header("Location: http://localhost/company_app/view/manager/dashboard/add-user.php");
         }
     } else {
         $_SESSION['error'] = "لطفاً همه فیلدها را پر کنید.";
-        header("Location: http://localhost/company_app/view/admin/dashboard/add-user.php");
+        header("Location: http://localhost/company_app/view/manager/dashboard/add-user.php");
     }
 } else {
     echo "error4";

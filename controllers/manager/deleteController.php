@@ -7,8 +7,8 @@ if (isset($_GET["id"])) {
     $stm = $conn->prepare("DELETE FROM `admins` WHERE id ='$id'");
     $stm->execute();
     $_SESSION['success'] = "کارمند با موفقیت حذف شد.";
-    Redirct("view/employe/dashboard/list.php");
+    Redirct("view/manager/dashboard/list.php");
 } else {
     $_SESSION['error'] = "شناسه نامعتبر است!";
-    Redirct("view/employe/dashboard/list.php");
+    Redirct("view/manager/dashboard/list.php");
 }

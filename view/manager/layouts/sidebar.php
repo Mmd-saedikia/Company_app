@@ -60,26 +60,26 @@
         <?php if ($_SERVER["REQUEST_URI"] == "/company_app/view/manager/dashboard/list.php") { ?>
           <li class="menu-item active">
             <a href="http://localhost/company_app/view/manager/dashboard/list.php" class="menu-link">
-              <div data-i18n="eCommerce">لیست کارکنان</div>
+              <div data-i18n="eCommerce">لیست ادمین ها</div>
             </a>
           </li>
         <?php } else { ?>
           <li class="menu-item">
             <a href="http://localhost/company_app/view/manager/dashboard/list.php" class="menu-link">
-              <div data-i18n="eCommerce">لیست کارکنان</div>
+              <div data-i18n="eCommerce">لیست ادمین ها</div>
             </a>
           </li>
         <?php } ?>
         <?php if ($_SERVER["REQUEST_URI"]=="/company_app/view/manager/dashboard/add-user.php") { ?>
           <li class="menu-item active">
             <a href="http://localhost/company_app/view/manager/dashboard/add-user.php" class="menu-link">
-              <div data-i18n="Logistics">اضافه کردن کارمند</div>
+              <div data-i18n="Logistics">اضافه کردن ادمین</div>
             </a>
           </li>
         <?php } else { ?> 
           <li class="menu-item">
             <a href="http://localhost/company_app/view/manager/dashboard/add-user.php" class="menu-link">
-              <div data-i18n="Logistics">اضافه کردن کارمند</div>
+              <div data-i18n="Logistics">اضافه کردن ادمین</div>
             </a>
           </li>
         <?php } ?>
