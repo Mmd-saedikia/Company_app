@@ -7,18 +7,12 @@ if (checkMethod("POST")) {
     $firstname = $_POST["firstname"];
     $lastname = $_POST["lastname"];
     $phone = $_POST["phone"];
-    $employee = $_SESSION["employe_id"];
-    if ($firstname && $lastname && $phone && $employee) {
+    $employe_id = $_SESSION["employe_id"];
+    if ($firstname && $lastname && $phone && $employe_id) {
         if (strlen($firstname) > 2 && strlen($lastname) > 2) {
-            if ($_FILES["profile"]["tmp_name"]) {
-                $query = "INSERT INTO `users`(`firstname`, `lastname`, `phone` , `employe_id`) VALUES (? , ? , ? , ?)";
-                $stm = $conn->prepare($query);
-                $stm->execute([$firstname, $lastname, $phone, $employee]);
-            } else {
-                $query = "INSERT INTO `users`(`firstname`, `lastname`, `phone` , `employe_id`) VALUES (? , ? , ? , ?)";
-                $stm = $conn->prepare($query);
-                $stm->execute([$firstname, $lastname, $phone , $employee]);
-            }
+            $query = "INSERT INTO `users`(`firstname`, `lastname`, `phone` , `employe_id`) VALUES (? , ? , ? , ?)";
+            $stm = $conn->prepare($query);
+            $stm->execute([$firstname, $lastname, $phone, $employe_id]);
             $_SESSION['success'] = "مشتری با موفقیت ثبت شد.";
             header("Location: http://localhost/company_app/view/employe/dashboard/add-user.php");
         } else {

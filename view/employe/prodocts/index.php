@@ -42,7 +42,7 @@ $products = $conn->query("SELECT * FROM category INNER JOIN products")->fetchAll
             <?php }unset($_SESSION['error']) ?>
         <!-- Bootstrap Table with Header - Dark -->
         <div class="card">
-          <h5 class="card-header">لیست کحصولات</h5>
+          <h5 class="card-header">لیست محصولات</h5>
           <div class="table-responsive text-nowrap">
             <table class="table">
               <thead class="table-dark">
@@ -74,9 +74,9 @@ $products = $conn->query("SELECT * FROM category INNER JOIN products")->fetchAll
                           <i class="ti ti-dots-vertical"></i>
                         </button>
                         <div class="dropdown-menu">
-                          <a class="dropdown-item" href="<?= Url("view/employe/prodoct/update.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>ادیت</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodoct/deletecontroller.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>حذف</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodoct/status-prodoct.php?id=") . $product['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
+                          <a class="dropdown-item" href="<?= Url("view/employe/prodocts/update.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>ادیت</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodocts/deletecontroller.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>حذف</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodocts/status-prodoct.php?id=") . $product['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
                         </div>
                       </div>
                     </td>

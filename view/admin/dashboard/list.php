@@ -47,7 +47,7 @@ $employees = $conn->query("SELECT * FROM `employees`")->fetchAll()
             <table class="table">
               <thead class="table-dark">
                 <tr>
-                  <th>نام کارکن</th>
+                  <th>نام کارمند</th>
                   <th>وضعیت</th>
                   <th>اقدامات</th>
                 </tr>
@@ -71,7 +71,7 @@ $employees = $conn->query("SELECT * FROM `employees`")->fetchAll()
                         <div class="dropdown-menu">
                           <a class="dropdown-item" href="<?= Url("view/admin/dashboard/update.php?id=") . $employe['id'] ?>"><i class="ti ti-pencil me-1"></i> ویرایش</a>
                           <a class="dropdown-item delete-btn" href="" data-bs-toggle="modal" data-bs-target="#deleteModal" data-url="<?= Url("controllers/admin/deleteController.php?id=") . $employe['id'] ?>"><i class="ti ti-trash me-1"></i> حذف</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/admin/status-employees.php?id=") . $employe['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/admin/status-admin.php?id=") . $employe['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
                         </div>
                       </div>
                     </td>

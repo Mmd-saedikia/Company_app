@@ -3,7 +3,7 @@ require_once "../../layouts/header.php";
 require_once "../../../../functions/helpers.php";
 require_once "../../../../functions/pdo.php";
 $id = isset($_GET['id']);
-$user = $conn->query("SELECT * FROM `product` WHERE id=$id")->fetch();
+$category = $conn->query("SELECT * FROM `category` WHERE id=$id")->fetch();
 require_once "../../layouts/navbar.php";
 
 ?>
@@ -37,7 +37,7 @@ require_once "../../layouts/navbar.php";
       </div>
     <?php }unset($_SESSION['error']) ?>
       <div class="row">
-        <form action="<?= Url("controllers/employe/category/updatecontroller.php?id=") . $user['id'] ?>" method="post">
+        <form action="<?= Url("controllers/employe/category/updatecontroller.php?id=") . $category['id'] ?>" method="post">
           <div class="col-md-6">
             <div class="card mb-4">
               <h5 class="card-header">فرم اضافه کردن محصول</h5>
@@ -48,7 +48,7 @@ require_once "../../layouts/navbar.php";
                     type="text"
                     class="form-control"
                     id="defaultFormControlInput"
-                    value="<?= $user['categoty_name'] ?>"
+                    value="<?= $category['categoty_name'] ?>"
                     name="categoty_name"
                     aria-describedby="defaultFormControlHelp" />
                 </div>

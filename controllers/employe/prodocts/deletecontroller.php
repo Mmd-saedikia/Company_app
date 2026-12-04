@@ -7,8 +7,8 @@ if (isset($_GET["id"])) {
     $stm = $conn->prepare("DELETE FROM `products` WHERE id ='$id'");
     $stm->execute();
     $_SESSION['success'] = "محصول با موفقیت حذف شد.";
-    Redirct("view/employe/prodoct/");
+    Redirct("view/employe/prodocts/");
 } else {
     $_SESSION['error'] = "شناسه نامعتبر است!";
-    Redirct("view/employe/prodoct/");
+    Redirct("view/employe/prodocts/");
 }

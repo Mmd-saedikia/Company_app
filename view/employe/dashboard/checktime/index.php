@@ -29,7 +29,7 @@ include_once "../../layouts/navbar.php";
                 <div class="mb-3">
                     <label class="form-label" for="basic-default-name">ساعت ورودی</label>
                     <input
-                        type="text"
+                        type="time"
                         class="form-control"
                         id="basic-default-name"
                         name="start"
@@ -39,7 +39,7 @@ include_once "../../layouts/navbar.php";
                 <div class="mb-3">
                     <label class="form-label" for="basic-default-name">ساعت خروجی</label>
                     <input
-                        type="text"
+                        type="time"
                         class="form-control"
                         id="basic-default-name"
                         name="end"

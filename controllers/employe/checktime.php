@@ -21,14 +21,14 @@ if (checkMethod("POST")) {
             $stm = $conn->prepare($query);
             $stm->execute([$start, $end, $date, $employe]);
             $_SESSION['success'] = "ساعت کاری با موفقیت ثبت شد.";
-            header("Location: http://localhost/company_app/view/employe/dashboard/checktime/index.php");
+            header("Location: http://localhost/company_app/view/employe/dashboard/checktime/");
         } else {
             $_SESSION['error'] = "ساعت نامعتبر است: شروع باید از 00:01 باشد، پایان حداکثر 23:59 و شروع قبل از پایان.";
-            header("Location: http://localhost/company_app/view/employe/dashboard/checktime/index.php");
+            header("Location: http://localhost/company_app/view/employe/dashboard/checktime/");
         }
     } else {
         $_SESSION['error'] = "همه فیلدها را پر کنید.";
-        header("Location: http://localhost/company_app/view/employe/dashboard/checktime/index.php");
+        header("Location: http://localhost/company_app/view/employe/dashboard/checktime/");
     }
 } else {
     echo "درخواست باید از فرم باشد دوباره تلاش کنید";

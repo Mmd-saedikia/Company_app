@@ -18,8 +18,8 @@ if (isset($_GET["id"]) && $_GET["id"] > 0) {
         $stm->execute([$on]);
         $_SESSION['success'] = "وضعیت کاربر به «فعال» تغییر یافت.";
     }
-    Redirct("view/employe/dashboard/list.php");
+    Redirct("view/admin/dashboard/list.php");
 } else {
     $_SESSION['error'] = "شناسه نامعتبر است!";
-    Redirct("view/employe/dashboard/list.php");
+    Redirct("view/admin/dashboard/list.php");
 }

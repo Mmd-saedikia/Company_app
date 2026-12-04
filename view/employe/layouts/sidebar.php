@@ -60,26 +60,26 @@
         <?php if ($_SERVER["REQUEST_URI"] == "/company_app/view/employe/dashboard/list.php") { ?>
           <li class="menu-item active">
             <a href="http://localhost/company_app/view/employe/dashboard/list.php" class="menu-link">
-              <div data-i18n="eCommerce">لیست کارکنان</div>
+              <div data-i18n="eCommerce">لیست مشتریان</div>
             </a>
           </li>
         <?php } else { ?>
           <li class="menu-item">
             <a href="http://localhost/company_app/view/employe/dashboard/list.php" class="menu-link">
-              <div data-i18n="eCommerce">لیست کارکنان</div>
+              <div data-i18n="eCommerce">لیست مشتریان</div>
             </a>
           </li>
         <?php } ?>
         <?php if ($_SERVER["REQUEST_URI"] == "/company_app/view/employe/dashboard/add-user.php") { ?>
           <li class="menu-item active">
             <a href="http://localhost/company_app/view/employe/dashboard/add-user.php" class="menu-link">
-              <div data-i18n="Logistics">اضافه کردن کارمند</div>
+              <div data-i18n="Logistics">اضافه کردن مشتری</div>
             </a>
           </li>
         <?php } else { ?>
           <li class="menu-item">
             <a href="http://localhost/company_app/view/employe/dashboard/add-user.php" class="menu-link">
-              <div data-i18n="Logistics">اضافه کردن کارمند</div>
+              <div data-i18n="Logistics">اضافه کردن مشتری</div>
             </a>
           </li>
         <?php } ?>
@@ -135,6 +135,19 @@
           <li class="menu-item">
             <a href="http://localhost/company_app/view/employe/prodocts/category/add.php" class="menu-link">
               <div data-i18n="Analytics">اضافه کردن دسته بندی</div>
+            </a>
+          </li>
+        <?php } ?>
+        <?php if ($_SERVER["REQUEST_URI"] == "/company_app/view/employe/dashboard/checktime/") { ?>
+          <li class="menu-item active">
+            <a href="http://localhost/company_app/view/employe/dashboard/checktime/" class="menu-link">
+              <div data-i18n="Analytics">اضافه کردن ساعت  ورود و خروج</div>
+            </a>
+          </li>
+        <?php } else { ?>
+          <li class="menu-item">
+            <a href="http://localhost/company_app/view/employe/dashboard/checktime/" class="menu-link">
+              <div data-i18n="Analytics">اضافه کردن ساعت  ورود و خروج</div>
             </a>
           </li>
         <?php } ?>

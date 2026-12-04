@@ -22,16 +22,16 @@ if (checkMethod("POST")) {
         if (strlen($name) > 2) {
             $query = "UPDATE `products` SET `name`= ? ,`price`=? ,`category_id`= ? , `count`= ? ,`updated_at`=now() WHERE id='$id'";
             $stm = $conn->prepare($query);
-            $stm->execute([$name, $price, $category_id]);
+            $stm->execute([$name, $price, $category_id , $count]);
             $_SESSION['success'] = "اطلاعات محصول با موفقیت به‌روزرسانی شد.";
-            Redirct("view/employe/prodoct/");
+            Redirct("view/employe/prodocts/");
         } else {
             $_SESSION['error'] = "نام باید بیشتر از ۲ کاراکتر باشند.";
-            Redirct("view/employe/prodoct/update.php?id=" . $id);
+            Redirct("view/employe/prodocts/update.php?id=" . $id);
         }
     } else {
         $_SESSION['error'] = "لطفاً همه فیلدها را پر کنید.";
-        Redirct("view/employe/prodoct/update.php?id=" . $id);
+        Redirct("view/employe/prodocts/update.php?id=" . $id);
     }
 } else {
     echo "error5";

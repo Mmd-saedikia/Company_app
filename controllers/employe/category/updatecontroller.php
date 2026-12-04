@@ -21,14 +21,14 @@ if (checkMethod("POST")) {
             $stm = $conn->prepare($query);
             $stm->execute([$categoty_name]);
             $_SESSION['success'] = "نام دسته‌بندی با موفقیت به‌روزرسانی شد.";
-            Redirct("view/employe/prodoct/category");
+            Redirct("view/employe/prodocts/category/");
         } else {
             $_SESSION['error'] = "نام دسته‌بندی نامعتبر است.";
-            Redirct("view/employe/prodoct/category/update.php?id=" . $id);
+            Redirct("view/employe/prodocts/category/update.php?id=" . $id);
         }
     } else {
         $_SESSION['error'] = "لطفاً نام دسته‌بندی را وارد کنید.";
-        Redirct("view/employe/prodoct/category/update.php?id=" . $id);
+        Redirct("view/employe/prodocts/category/update.php?id=" . $id);
     }
 } else {
     echo "error5";

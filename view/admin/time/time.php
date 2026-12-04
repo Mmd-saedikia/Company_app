@@ -3,7 +3,7 @@ require_once "../../../functions/pdo.php";
 require_once "../../../functions/helpers.php";
 require_once "../layouts/header.php";
 $id = $_GET['id'];
-$time_is = $conn->query("SELECT * FROM employees INNER JOIN check_times ON employees.id = $id")->fetchAll();
+$time_is = $conn->query("SELECT * FROM check_times INNER JOIN employees ON employees.id = check_times.employe_id WHERE check_times.employe_id = $id")->fetchAll();
 ?>
 <!-- Layout wrapper -->
 <div class="layout-wrapper layout-content-navbar">
@@ -56,6 +56,7 @@ $time_is = $conn->query("SELECT * FROM employees INNER JOIN check_times ON emplo
                   <th>تاریخ ثبت شده(در دیتا بیس)</th>
                 </tr>
               </thead>
+              <?php if (count($time_is) > 0) { ?>
               <?php foreach ($time_is as $time) { ?>
                 <tbody class="table-border-bottom-0">
                   <tr>
@@ -67,6 +68,9 @@ $time_is = $conn->query("SELECT * FROM employees INNER JOIN check_times ON emplo
                     <td><?= $time['created_at'] ?></td>
                   </tr>
                 </tbody>
+              <?php  } ?>
+              <?php  }else { ?>
+              <h3 class="card-header">هیچ رکوردی ثبت نشده</h3>
               <?php  } ?>
             </table>
           </div>

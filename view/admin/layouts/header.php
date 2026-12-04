@@ -1,7 +1,11 @@
 <?php
+session_start();
 define('URL', 'http://localhost/company_app/');
 require_once dirname(__DIR__, 3) . '/functions/helpers.php';
-session_start();
+if (empty($_SESSION['admins'])) {
+  Redirct("view/admin/auth/login.php");
+  exit;
+}
 ?>
 <!DOCTYPE html>
 

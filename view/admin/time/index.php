@@ -30,20 +30,22 @@ $users = $conn->query("SELECT * FROM employees")->fetchAll();
       <!-- Content -->
 
       <div class="container-xxl flex-grow-1 container-p-y">
-    <?php if (isset($_SESSION['success'])) { ?>
-      <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="ti ti-check me-1"></i>
-        <?= $_SESSION['success'] ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
-    <?php }unset($_SESSION['success']) ?>
-    <?php if (isset($_SESSION['error'])) { ?>
-      <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <i class="ti ti-alert-circle me-1"></i>
-        <?= $_SESSION['error'] ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
-    <?php }unset($_SESSION['error']) ?>
+        <?php if (isset($_SESSION['success'])) { ?>
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="ti ti-check me-1"></i>
+            <?= $_SESSION['success'] ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <?php }
+        unset($_SESSION['success']) ?>
+        <?php if (isset($_SESSION['error'])) { ?>
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="ti ti-alert-circle me-1"></i>
+            <?= $_SESSION['error'] ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <?php }
+        unset($_SESSION['error']) ?>
         <!-- Bootstrap Table with Header - Dark -->
         <div class="card">
           <h5 class="card-header">لیست ورود و خروجی کارمندان</h5>
@@ -77,7 +79,7 @@ $users = $conn->query("SELECT * FROM employees")->fetchAll();
                         </button>
                         <div class="dropdown-menu">
                           <a class="dropdown-item" href="<?= Url("view/admin/time/time.php?id=") . $user['id'] ?>"><i class="ti ti-pencil me-1"></i>جزئیات</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/employe/status-users.php?id=") . $user['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/admin/status-time.php?id=") . $user['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
                         </div>
                       </div>
                     </td>

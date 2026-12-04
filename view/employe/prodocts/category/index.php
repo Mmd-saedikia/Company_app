@@ -67,9 +67,9 @@ $category = $conn->query("SELECT * FROM `category`")->fetchAll();
                           <i class="ti ti-dots-vertical"></i>
                         </button>
                         <div class="dropdown-menu">
-                          <a class="dropdown-item" href="<?= Url("view/employe/prodoct/update.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>ادیت</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodoct/deletecontroller.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>حذف</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodoct/status-prodoct.php?id=") . $product['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
+                          <a class="dropdown-item" href="<?= Url("view/employe/prodocts/category/update.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>ادیت</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodocts/category/deletecontroller.php?id=") . $product['id'] ?>"><i class="ti ti-pencil me-1"></i>حذف</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/employe/prodocts/category/status-prodoct.php?id=") . $product['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
                         </div>
                       </div>
                     </td>

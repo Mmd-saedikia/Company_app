@@ -32,7 +32,7 @@ include_once "../layouts/navbar.php";
       </div>
     <?php }unset($_SESSION['error']) ?>
     <div class="row">
-      <form action="<?= Url("controllers/employe/prodoct/insertcontroller.php") ?>" method="post">
+      <form action="<?= Url("controllers/employe/prodocts/insertcontroller.php") ?>" method="post">
         <div class="col-md-6">
           <div class="card mb-4">
             <h5 class="card-header">فرم اضافه کردن محصول</h5>
@@ -54,8 +54,8 @@ include_once "../layouts/navbar.php";
                   aria-describedby="defaultFormControlHelp" />
                 <label for="defaultFormControlInput" class="form-label">دسته بندی</label>
                 <select name="category_id">
+                  <option value="">انتخاب کنید ... </option>
                   <?php foreach ($categoryies as $category) { ?>
-                    <option value="">انتخاب کنید ... </option>
                     <option value="<?= $category['id'] ?>"><?= $category['categoty_name'] ?></option>
                     <!-- <input
                           type="text"

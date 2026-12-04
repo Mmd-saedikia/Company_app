@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "../../functions/helpers.php";
@@ -10,17 +9,28 @@ if (checkMethod("POST")) {
 
     if ($username && $password) {
         if (strlen($username) > 2 && strlen($password) > 4) {
-            $stmt = $conn->prepare("SELECT * FROM `admins` WHERE `username` = ?");
-            $stmt->execute([$username]);
-            $admin = $stmt->fetch();
 
-            if ($admin && password_verify($password, $admin["password"])) {
-                $_SESSION["admin"] = $username;
-                header("Location: http://localhost/company_app/view/manager/dashboard/");
-                exit;
+            $admins = $conn->prepare("SELECT * FROM `admins` WHERE `username` = ?");
+            $admins->execute([$username]);
+            $admin = $admins->fetch();
+
+            if ($admin) {
+                if ($password == $admin['password']) {
+                    if ($admin['status'] == 1) {
+                        $_SESSION["manager"] = $username;
+                        session_regenerate_id(true);
+                        header("Location: http://localhost/company_app/view/manager/dashboard/");
+                        exit;
+                    } else {
+                        echo "حساب کاربری شما غیرفعال است.";
+                    }
+                } else {
+                    echo "نام کاربری یا رمز عبور اشتباه است.";
+                }
             } else {
                 echo "نام کاربری یا رمز عبور اشتباه است.";
             }
+
         } else {
             echo "نام کاربری یا رمز عبور خیلی کوتاه است.";
         }

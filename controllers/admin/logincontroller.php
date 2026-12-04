@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "../../functions/helpers.php";
@@ -15,9 +14,14 @@ if (checkMethod("POST")) {
             $admin = $stmt->fetch();
 
             if ($admin && password_verify($password, $admin["password"])) {
-                $_SESSION["admin"] = $username;
-                header("Location: http://localhost/company_app/view/admin/dashboard/");
-                exit;
+                if ($admin["status"] == 1) {
+                    $_SESSION["admin"]    = $username;
+                    $_SESSION["admin_id"] = $admin["id"];
+                    header("Location: http://localhost/company_app/view/admin/dashboard/");
+                    exit;
+                } else {
+                    echo "حساب کاربری شما غیرفعال است.";
+                }
             } else {
                 echo "نام کاربری یا رمز عبور اشتباه است.";
             }

@@ -2,7 +2,8 @@
 include_once "../layouts/header.php";
 require_once "../../../functions/pdo.php";
 require_once "../../../functions/helpers.php";
-$user = $conn->query("SELECT * FROM users")->fetch()
+$id = (int)$_GET['id'];
+$user = $conn->query("SELECT * FROM users WHERE id = $id")->fetch()
 ?>
 
 <!-- Menu -->

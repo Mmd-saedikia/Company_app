@@ -2,7 +2,7 @@
 include_once "../layouts/header.php";
 require_once "../../../functions/pdo.php";
 require_once "../../../functions/helpers.php";
-$users = $conn->query("SELECT * FROM users INNER JOIN employees")->fetchAll()
+$users = $conn->query("SELECT * FROM employees INNER JOIN users")->fetchAll()
 ?>
 
 <!-- Menu -->

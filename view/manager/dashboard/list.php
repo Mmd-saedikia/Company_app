@@ -42,12 +42,12 @@ $admins = $conn->query("SELECT * FROM `admins`")->fetchAll()
         <?php }unset($_SESSION['error']) ?>
         <!-- Bootstrap Table with Header - Dark -->
         <div class="card">
-          <h5 class="card-header">لیست کارمندان</h5>
+          <h5 class="card-header">لیست ادمین ها</h5>
           <div class="table-responsive text-nowrap">
             <table class="table">
               <thead class="table-dark">
                 <tr>
-                  <th>نام کارکن</th>
+                  <th>نام ادمین</th>
                   <th>وضعیت</th>
                   <th>اقدامات</th>
                 </tr>
@@ -69,9 +69,9 @@ $admins = $conn->query("SELECT * FROM `admins`")->fetchAll()
                           <i class="ti ti-dots-vertical"></i>
                         </button>
                         <div class="dropdown-menu">
-                          <a class="dropdown-item" href="<?= Url("view/admin/dashboard/update.php?id=") . $admin['id'] ?>"><i class="ti ti-pencil me-1"></i> ویرایش</a>
+                          <a class="dropdown-item" href="<?= Url("view/manager/dashboard/update.php?id=") . $admin['id'] ?>"><i class="ti ti-pencil me-1"></i> ویرایش</a>
                           <a class="dropdown-item delete-btn" href="" data-bs-toggle="modal" data-bs-target="#deleteModal" data-url="<?= Url("controllers/admin/deleteController.php?id=") . $admin['id'] ?>"><i class="ti ti-trash me-1"></i> حذف</a>
-                          <a class="dropdown-item" href="<?= Url("controllers/admin/status-admins.php?id=") . $admin['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
+                          <a class="dropdown-item" href="<?= Url("controllers/manager/status-admins.php?id=") . $admin['id'] ?> "><i class="ti ti-power me-1"></i> تغییر وضعیت</a>
                         </div>
                       </div>
                     </td>
